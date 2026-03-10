@@ -1,0 +1,354 @@
+blog<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Shop | متجرك الموثوق</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #1e3a8a; /* الأزرق الداكن */
+            --orange: #f97316;    /* البرتقالي */
+            --white: #ffffff;     /* الأبيض */
+            --whatsapp-green: #25D366;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .bg-dark-blue { background-color: var(--dark-blue); }
+        .text-dark-blue { color: var(--dark-blue); }
+        .bg-orange { background-color: var(--orange); }
+        .hover-orange:hover { background-color: #ea580c; }
+        .border-orange { border-color: var(--orange); }
+        
+        /* Smooth transitions */
+        .card-transition {
+            transition: all 0.3s ease;
+        }
+        .card-transition:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* WhatsApp Floating Button Animation */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+        }
+        .whatsapp-float svg {
+            width: 25px;
+            height: 25px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213656099571" target="_blank" class="whatsapp-float">
+        <span>تواصل معنا</span>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-dark-blue text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <div class="bg-orange p-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <span class="text-2xl font-bold tracking-wider">TIME SHOP</span>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-6 space-x-reverse">
+                <div class="flex items-center text-sm bg-blue-900 bg-opacity-40 px-3 py-1 rounded-full border border-blue-700">
+                    <span class="ml-2 font-bold">0656099571</span>
+                    <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </div>
+                <div class="flex space-x-6 space-x-reverse text-sm font-medium">
+                    <a href="#" class="hover:text-orange transition">الرئيسية</a>
+                    <a href="#products" class="hover:text-orange transition">المنتجات</a>
+                    <a href="#order" class="bg-orange px-4 py-2 rounded-md hover-orange transition">أطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white py-16">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 text-right">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-dark-blue mb-6 leading-tight">
+                    أفضل المنتجات العالمية <br> <span class="text-orange">بين يديك الآن</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-8 max-w-lg">
+                    اكتشف مجموعتنا الحصرية من المنتجات عالية الجودة بأسعار تنافسية. توصيل سريع لجميع ولايات الجزائر.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="bg-dark-blue text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-opacity-90 transition inline-block">
+                        تسوق الآن
+                    </a>
+                    <a href="https://wa.me/213656099571" target="_blank" class="border-2 border-green-500 text-green-600 px-8 py-4 rounded-full text-lg font-bold hover:bg-green-50 transition flex items-center">
+                        <svg class="w-6 h-6 ml-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        راسلنا واتساب
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center mt-12 md:mt-0">
+                <div class="relative w-72 h-72 md:w-80 md:h-80 bg-orange rounded-full flex items-center justify-center shadow-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400" alt="منتج رائد" class="w-64 h-64 object-cover rounded-xl shadow-lg rotate-3">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="bg-gray-50 py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6">
+                <div class="text-orange text-4xl mb-4">🚚</div>
+                <h3 class="font-bold text-dark-blue text-xl mb-2">توصيل سريع</h3>
+                <p class="text-gray-500">نصل إليك أينما كنت في الـ 58 ولاية</p>
+            </div>
+            <div class="p-6">
+                <div class="text-orange text-4xl mb-4">🛡️</div>
+                <h3 class="font-bold text-dark-blue text-xl mb-2">جودة مضمونة</h3>
+                <p class="text-gray-500">منتجاتنا مختارة بعناية لتناسب تطلعاتكم</p>
+            </div>
+            <div class="p-6">
+                <div class="text-orange text-4xl mb-4">📞</div>
+                <h3 class="font-bold text-dark-blue text-xl mb-2">دعم فني عبر الواتساب</h3>
+                <p class="text-gray-500">متواجدون دائماً على 0656099571</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section id="products" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-dark-blue mb-16">منتجاتنا المميزة</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-transition">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=400" alt="ساعة ألترا" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange uppercase">إلكترونيات</span>
+                        <h3 class="text-lg font-bold text-dark-blue mt-2">ساعة ذكية Ultra</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xl font-bold text-dark-blue">8500 د.ج</span>
+                            <button onclick="selectProduct('ساعة ذكية Ultra', 8500)" class="bg-orange text-white px-3 py-1 rounded hover-orange transition text-sm">أطلب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-transition">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400" alt="سماعات برو" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange uppercase">صوتيات</span>
+                        <h3 class="text-lg font-bold text-dark-blue mt-2">سماعات لاسلكية Pro</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xl font-bold text-dark-blue">4500 د.ج</span>
+                            <button onclick="selectProduct('سماعات لاسلكية Pro', 4500)" class="bg-orange text-white px-3 py-1 rounded hover-orange transition text-sm">أطلب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-transition">
+                    <img src="https://images.unsplash.com/photo-1526170315870-ef6897388a22?auto=format&fit=crop&q=80&w=400" alt="كاميرا" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange uppercase">تصوير</span>
+                        <h3 class="text-lg font-bold text-dark-blue mt-2">كاميرا فورية Vintage</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xl font-bold text-dark-blue">12000 د.ج</span>
+                            <button onclick="selectProduct('كاميرا فورية Vintage', 12000)" class="bg-orange text-white px-3 py-1 rounded hover-orange transition text-sm">أطلب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 card-transition">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=400" alt="نظارات" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange uppercase">نظارات</span>
+                        <h3 class="text-lg font-bold text-dark-blue mt-2">نظارات شمسية عصرية</h3>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-xl font-bold text-dark-blue">3200 د.ج</span>
+                            <button onclick="selectProduct('نظارات شمسية عصرية', 3200)" class="bg-orange text-white px-3 py-1 rounded hover-orange transition text-sm">أطلب</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="bg-dark-blue py-20 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto bg-white text-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl">
+                <h2 class="text-3xl font-bold text-center text-dark-blue mb-8">إستمارة الطلب</h2>
+                
+                <form id="purchaseForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">الإسم الكامل</label>
+                            <input type="text" id="userName" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-orange" placeholder="أدخل اسمك الكامل">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">رقم الهاتف</label>
+                            <input type="tel" id="userPhone" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-orange" placeholder="05/06/07XXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold mb-2">المنتج المختار</label>
+                        <select id="selectedProduct" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-orange">
+                            <option value="">اختر منتجاً...</option>
+                            <option value="ساعة ذكية Ultra" data-price="8500">ساعة ذكية Ultra - 8500 د.ج</option>
+                            <option value="سماعات لاسلكية Pro" data-price="4500">سماعات لاسلكية Pro - 4500 د.ج</option>
+                            <option value="كاميرا فورية Vintage" data-price="12000">كاميرا فورية Vintage - 12000 د.ج</option>
+                            <option value="نظارات شمسية عصرية" data-price="3200">نظارات شمسية عصرية - 3200 د.ج</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold mb-2">الولاية (التوصيل لـ 58 ولاية)</label>
+                        <select id="wilaya" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-orange">
+                            <option value="">اختر ولايتك...</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-xl border-r-4 border-orange">
+                        <div class="flex justify-between items-center text-lg">
+                            <span class="font-bold">المجموع الإجمالي:</span>
+                            <span id="totalPrice" class="text-2xl font-black text-orange">00 د.ج</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-orange text-white py-4 rounded-xl text-xl font-bold hover-orange transition shadow-lg">
+                        تأكيد الطلب الآن
+                    </button>
+                    <p class="text-center text-xs text-gray-400 mt-4 italic">سيتم الاتصال بك لتأكيد الطلب قبل الإرسال</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 text-white border-t-4 border-orange">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold text-2xl text-white mb-4 tracking-widest uppercase">Time Shop</p>
+            <div class="flex flex-col items-center space-y-4 mb-8">
+                <div class="flex items-center text-orange font-bold text-xl">
+                    <span dir="ltr">0656099571</span>
+                    <span class="mr-3">اتصل بنا:</span>
+                </div>
+                <div class="flex space-x-4 space-x-reverse">
+                    <a href="https://wa.me/213656099571" target="_blank" class="hover:text-green-400 transition">
+                         واتساب: 0656099571
+                    </a>
+                </div>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2024 جميع الحقوق محفوظة لمتجر Time Shop.</p>
+        </div>
+    </footer>
+
+    <!-- Notification Success -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-[110] px-4">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center text-gray-800">
+            <div class="text-6xl mb-4 text-green-500">✅</div>
+            <h3 class="text-2xl font-bold text-dark-blue mb-2">شكراً لثقتك!</h3>
+            <p class="text-gray-600 mb-6">لقد تم تسجيل طلبك بنجاح، فريقنا سيتصل بك قريباً.</p>
+            <button onclick="closeModal()" class="bg-dark-blue text-white px-6 py-2 rounded-lg w-full font-bold">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        const algerianWilayas = [
+            "01-أدرار", "02-الشلف", "03-الأغواط", "04-أم البواقي", "05-باتنة", "06-بجاية", "07-بسكرة", "08-بشار", 
+            "09-البليدة", "10-البويرة", "11-تمنراست", "12-تبسة", "13-تلمسان", "14-تيارت", "15-تيزي وزو", "16-الجزائر", 
+            "17-الجلفة", "18-جيجل", "19-سطيف", "20-سعيدة", "21-سكيكدة", "22-سيدي بلعباس", "23-عنابة", "24-قالمة", 
+            "25-قسنطينة", "26-المدية", "27-مستغانم", "28-المسيلة", "29-معسكر", "30-ورقلة", "31-وهران", "32-البيض", 
+            "33-إليزي", "34-برج بوعريريج", "35-بومرداس", "36-الطارف", "37-تندوف", "38-تيسمسيلت", "39-الوادي", "40-خنشلة", 
+            "41-سوق أهراس", "42-تيبازة", "43-ميلة", "44-عين الدفلى", "45-النعامة", "46-عين تموشنت", "47-غرداية", "48-غليزان",
+            "49-تيميمون", "50-برج باجي مختار", "51-أولاد جلال", "52-بني عباس", "53-عين صالح", "54-عين قزام", "55-تقرت", 
+            "56-جانت", "57-المغير", "58-المنيعة"
+        ];
+
+        const wilayaSelect = document.getElementById('wilaya');
+        algerianWilayas.forEach(w => {
+            let option = document.createElement('option');
+            option.value = w;
+            option.text = w;
+            wilayaSelect.add(option);
+        });
+
+        const productSelect = document.getElementById('selectedProduct');
+        const totalPriceEl = document.getElementById('totalPrice');
+
+        productSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const price = selectedOption.getAttribute('data-price') || 0;
+            updatePrice(price);
+        });
+
+        function updatePrice(price) {
+            totalPriceEl.textContent = `${price} د.ج`;
+        }
+
+        function selectProduct(name, price) {
+            productSelect.value = name;
+            updatePrice(price);
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderData = {
+                name: document.getElementById('userName').value,
+                phone: document.getElementById('userPhone').value,
+                product: productSelect.value,
+                wilaya: wilayaSelect.value,
+                total: totalPriceEl.textContent
+            };
+
+            console.log("Order Received:", orderData);
+            document.getElementById('successModal').classList.remove('hidden');
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('purchaseForm').reset();
+            updatePrice(0);
+        }
+    </script>
+</body>
+</html>
